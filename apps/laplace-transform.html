@@ -1,0 +1,1215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1306203 – Laplace Transform Fundamentals</title>
+<style>
+html,body{margin:0;padding:0;background:transparent;}
+body{padding:8px;}
+</style>
+</head>
+<body>
+
+<div id="app" class="animation-app">
+
+<style>
+#app {
+    width:100%;
+    max-width:1500px;
+    margin:auto;
+    padding:clamp(8px, 2vw, 24px);
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+    position:relative;
+    color:#1f2a44;
+    background:linear-gradient(160deg,#f7f9ff 0%,#eaf0fc 100%);
+    border-radius:18px;
+    box-shadow:0 10px 30px rgba(31,42,68,0.10);
+}
+
+#app * { box-sizing:border-box; }
+
+#app h2 {
+    text-align:center;
+    font-size:clamp(20px, 2.6vw, 30px);
+    margin:12px 0 4px;
+    padding:0 140px;
+    letter-spacing:0.5px;
+    background:linear-gradient(90deg,#2f6fed,#12a36a);
+    -webkit-background-clip:text;
+    background-clip:text;
+    -webkit-text-fill-color:transparent;
+    color:transparent;
+}
+
+#app .subtitle {
+    text-align:center;
+    font-size:clamp(13px,1.7vw,18px);
+    margin:0 0 18px;
+    opacity:0.85;
+}
+
+#app button.theme {
+    color:white;
+    border:0;
+    border-radius:10px;
+    cursor:pointer;
+    font-weight:bold;
+    white-space:nowrap;
+    touch-action:manipulation;
+    box-shadow:0 4px 10px rgba(0,0,0,0.22);
+    transition:transform .12s, filter .12s;
+    background:linear-gradient(135deg,#8b6cff,#5a3fd4);
+    position:absolute;
+    top:clamp(24px,3vw,36px);
+    right:clamp(8px,1.5vw,16px);
+    padding:8px 14px;
+    font-size:clamp(12px,1.3vw,14px);
+    z-index:2;
+}
+#app button.theme:hover { transform:translateY(-1px); filter:brightness(1.08); }
+#app button.theme:active { transform:scale(0.97); }
+
+/* ---------- two-column layout ---------- */
+#app .layout {
+    display:grid;
+    grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);
+    gap:18px;
+    align-items:start;
+}
+
+#app .colhead {
+    margin:0 0 10px;
+    padding:8px 14px;
+    border-radius:10px;
+    font-size:16px;
+    font-weight:bold;
+    color:#fff;
+    background:linear-gradient(135deg,#2f6fed,#1a56c4);
+}
+#app .colhead.s { background:linear-gradient(135deg,#12a36a,#0d7a50); }
+
+#app .panel {
+    background:linear-gradient(180deg,#ffffff,#f0f4fc);
+    border:1px solid #cdd7ec;
+    border-radius:14px;
+    box-shadow:0 6px 18px rgba(31,42,68,0.12);
+    padding:14px;
+}
+
+#app .col { display:flex; flex-direction:column; gap:14px; min-width:0; }
+
+#app .panel h3 { margin:0 0 10px; font-size:17px; }
+#app .sigcard { --c:#2f6fed; }
+#app .sigcard h3 { color:var(--c); }
+
+#app .tiles { display:grid; grid-template-columns:1fr; gap:8px; }
+#app .tsub { display:grid; grid-template-columns:minmax(170px,210px) minmax(0,1fr); gap:14px; align-items:start; }
+
+#app .tile {
+    cursor:pointer;
+    border:2px solid #d3dcf0;
+    border-radius:10px;
+    padding:6px 4px 5px;
+    text-align:center;
+    font-size:12px;
+    font-weight:bold;
+    line-height:1.25;
+    background:#ffffff;
+    user-select:none;
+    transition:border-color .12s, box-shadow .12s;
+}
+#app .tile:hover { border-color:var(--c); }
+#app .tile.active {
+    border-color:var(--c);
+    box-shadow:0 0 0 3px color-mix(in srgb, var(--c) 25%, transparent);
+}
+#app .tile svg { display:block; width:100%; height:34px; stroke:var(--c); fill:none; }
+
+#app .formula {
+    margin:12px 0 0;
+    padding:9px 10px;
+    border-radius:8px;
+    background:rgba(47,111,237,0.08);
+    font-size:15px;
+    font-weight:bold;
+    text-align:center;
+    overflow-wrap:anywhere;
+}
+
+#app .param { display:block; margin-top:10px; font-size:13px; font-weight:bold; }
+#app .sidebox { display:block; margin-top:10px; font-size:13px; font-weight:bold; }
+#app .param.hide { display:none; }
+
+#app input[type=number] {
+    display:block;
+    width:100%;
+    margin-top:5px;
+    padding:7px;
+    font-size:15px;
+    border:1px solid #b9c5e0;
+    border-radius:8px;
+    background:#ffffff;
+    color:#1f2a44;
+    text-align:center;
+}
+#app input[type=number]:focus {
+    outline:none;
+    border-color:#2f6fed;
+    box-shadow:0 0 0 3px rgba(47,111,237,0.25);
+}
+
+#app .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+#app .grid2 label { font-size:13px; font-weight:bold; }
+
+#app .hint { margin-top:8px; font-size:12px; opacity:0.75; line-height:1.45; }
+
+#app canvas {
+    display:block;
+    max-width:100%;
+    background:linear-gradient(180deg,#ffffff,#f0f4fc);
+    border:1px solid #cdd7ec;
+    border-radius:12px;
+}
+
+/* ---------- X(s) display ---------- */
+#app .xs {
+    text-align:center;
+    font-size:clamp(20px,2.6vw,30px);
+    font-weight:bold;
+    padding:6px 4px 10px;
+    overflow-wrap:anywhere;
+}
+#app .frac { display:inline-flex; flex-direction:column; vertical-align:middle; text-align:center; }
+#app .frac > span:first-child { border-bottom:2px solid currentColor; padding:0 8px 3px; }
+#app .frac > span:last-child { padding:3px 8px 0; }
+
+#app .seg { display:flex; gap:6px; margin-top:6px; }
+#app .seg button {
+    flex:1; cursor:pointer; padding:7px 4px; font-size:12.5px; font-weight:bold;
+    border:2px solid #b9c5e0; border-radius:8px; background:#ffffff; color:#1f2a44;
+}
+#app .seg button.on { border-color:var(--c); box-shadow:0 0 0 3px color-mix(in srgb, var(--c) 25%, transparent); }
+#app .tile.mir svg { transform:scaleX(-1); }
+#app.dark .seg button { background:#0f1522; color:#e6edf7; border-color:#3b4866; }
+#app .pills { display:flex; flex-wrap:wrap; gap:10px; justify-content:center; }
+#app .pill {
+    padding:8px 16px;
+    border-radius:999px;
+    background:#ffffff;
+    border:1px solid #d3dcf0;
+    box-shadow:0 3px 10px rgba(31,42,68,0.08);
+    font-size:clamp(12px,1.4vw,15px);
+    font-weight:bold;
+}
+
+/* ---------- pole / zero summary ---------- */
+#app .pzsum { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+#app .pzbox h4 { margin:0 0 8px; font-size:15px; display:flex; align-items:center; gap:8px; }
+#app .pzbox ul { margin:0; padding-left:20px; font-size:14px; line-height:1.8; }
+#app .pzbox .none { font-size:14px; opacity:0.75; }
+#app .pzbox.z h4 { color:#12a36a; }
+#app .pzbox.p h4 { color:#e5484d; }
+#app .counts { margin-top:10px; font-size:13px; opacity:0.85; }
+
+/* ---------- dark mode ---------- */
+#app.dark {
+    background:linear-gradient(160deg,#0d1117 0%,#161d2e 100%);
+    color:#e6edf7;
+    box-shadow:0 10px 30px rgba(0,0,0,0.45);
+}
+#app.dark h2 {
+    background:linear-gradient(90deg,#6aa9ff,#3ddc97);
+    -webkit-background-clip:text;
+    background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+#app.dark .panel {
+    background:linear-gradient(180deg,#1b2336,#111724);
+    border-color:#2f3b57;
+    box-shadow:0 6px 18px rgba(0,0,0,0.5);
+}
+#app.dark canvas {
+    background:linear-gradient(180deg,#1b2336,#111724);
+    border-color:#2f3b57;
+}
+#app.dark .sigcard { --c:#58a6ff; }
+#app.dark .tile { background:#0f1522; border-color:#33415f; }
+#app.dark .tile:hover,
+#app.dark .tile.active { border-color:var(--c); }
+#app.dark .formula { background:rgba(88,166,255,0.12); }
+#app.dark input[type=number] { background:#0f1522; color:#e6edf7; border-color:#3b4866; }
+#app.dark input[type=number]:focus { border-color:#58a6ff; box-shadow:0 0 0 3px rgba(88,166,255,0.30); }
+#app.dark .pill { background:#1a2233; border-color:#33415f; color:#e6edf7; box-shadow:0 3px 12px rgba(0,0,0,0.4); }
+#app.dark .pzbox.z h4 { color:#3ddc97; }
+#app.dark .pzbox.p h4 { color:#ff6b6b; }
+
+/* ---------- responsive ---------- */
+@media (max-width:1100px) {
+    #app .layout { grid-template-columns:1fr; }
+}
+@media (max-width:900px) {
+    #app .layout { grid-template-columns:1fr; }
+}
+@media (max-width:650px) {
+    #app .tsub { grid-template-columns:1fr; }
+    #app .tiles { grid-template-columns:1fr 1fr; }
+}
+@media (max-width:550px) {
+    #app { padding:6px; }
+    #app h2 { margin-top:64px; padding:0; }
+    #app button.theme { padding:7px 11px; }
+    #app .pzsum { grid-template-columns:1fr; }
+}
+</style>
+
+<button class="theme" id="theme">🌙 DARK MODE</button>
+
+<h2>1306203 Signals & Systems: Laplace Transform Fundamentals</h2>
+<div class="subtitle">X(s) = ∫<sub>−∞</sub><sup>∞</sup> x(t) e<sup>−st</sup> dt &nbsp;&nbsp;(two-sided Laplace transform, s = σ + jω)</div>
+
+<div class="layout">
+
+    <!-- LEFT COLUMN: TIME DOMAIN -->
+    <div class="col">
+
+        <div class="colhead">Time domain</div>
+
+        <div class="tsub" id="time_area">
+
+        <div class="panel sigcard" id="card_sig"></div>
+
+        <div class="col">
+        <div class="panel sigcard">
+            <h3>Signal information</h3>
+            <div id="info_top"></div>
+        </div>
+
+        <div class="panel">
+            <h3 style="color:#2f6fed">Signal x(t)</h3>
+            <canvas id="cTime"></canvas>
+            <div class="hint">Scroll to zoom, drag to pan, double-click to reset. The amplitude axis fits the visible part of the signal automatically.</div>
+        </div>
+        </div>
+
+        </div>
+
+    </div>
+
+    <!-- RIGHT COLUMN: S DOMAIN -->
+    <div class="col">
+
+        <div class="colhead s">s-domain</div>
+
+        <div class="panel">
+            <h3 style="color:#12a36a">Laplace transform X(s)</h3>
+            <div class="xs" id="xs"></div>
+            <div class="pills">
+                <div class="pill" id="pill_roc"></div>
+                <div class="pill" id="pill_jw"></div>
+            </div>
+            <div class="hint" id="rocnote" style="text-align:center"></div>
+        </div>
+
+        <div class="panel">
+            <h3 style="color:#12a36a">Pole-zero plot</h3>
+            <canvas id="cPZ"></canvas>
+            <div class="hint">Scroll to zoom, drag to pan, double-click to reset.</div>
+            <div class="pzsum" style="margin-top:14px">
+                <div class="pzbox z">
+                    <h4><svg width="18" height="18" viewBox="0 0 18 18"><circle cx="9" cy="9" r="6" fill="none" stroke="currentColor" stroke-width="2.4"/></svg>Zeros</h4>
+                    <div id="zlist"></div>
+                </div>
+                <div class="pzbox p">
+                    <h4><svg width="18" height="18" viewBox="0 0 18 18"><path d="M3 3 L15 15 M15 3 L3 15" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>Poles</h4>
+                    <div id="plist"></div>
+                </div>
+            </div>
+            <div class="counts" id="counts"></div>
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+(function(){
+
+const root=document.getElementById("app");
+const $=s=>root.querySelector(s);
+
+// ======================================
+// SIGNAL TABLE
+// ======================================
+
+const TYPES={
+    imp:  {label:"Unit impulse<br>δ(t)",            path:"M2 24 H38 M20 24 V6 M15.5 11 L20 5 L24.5 11"},
+    step: {label:"Unit step<br>§",               path:"M2 24 H19 V6 H38"},
+    ramp: {label:"Ramp<br>t·§",                  path:"M2 24 H12 L34 4"},
+    tn:   {label:"Power × exponential<br>tⁿ e<sup>−at</sup> §", path:"M2 24 H10 C16 24 18 4 24 4 C30 4 32 20 38 23"},
+    exp:  {label:"Real exponential<br>e<sup>−at</sup> §",       path:"M2 24 H11 V6 C16 17 26 22 38 23"},
+    cos:  {label:"Cosine<br>cos(ω₀t) §",         path:"M2 24 H10 M10 6 C16 6 19 22 25 22 S34 6 38 6"},
+    sin:  {label:"Sine<br>sin(ω₀t) §",           path:"M2 14 H10 C14 0 18 0 22 14 S30 28 38 14"},
+    dcos: {label:"Damped cosine<br>e<sup>−at</sup>cos(ω₀t) §",  path:"M2 24 H10 M10 5 C14 5 15 22 20 22 S24 8 28 8 S31 18 34 18 S36 14 38 14"},
+    two:  {label:"Two-sided exponential<br>e<sup>−b|t|</sup>", path:"M2 23 C14 23 17 6 20 6 C23 6 26 23 38 23"},
+    dsin: {label:"Damped sine<br>e<sup>−at</sup>sin(ω₀t) §",    path:"M2 14 H10 C12 2 15 2 18 14 S23 24 26 14 S30 8 32 14 S35 18 38 14"}
+};
+
+const ORDER=["imp","step","ramp","exp","cos","sin","dcos","tn","two"];
+
+const PARAMS=[
+    {p:"A",label:"Amplitude A",                              types:["imp","step","ramp","tn","exp","cos","sin","dcos","dsin","two"], min:-20, max:20, step:0.1},
+    {p:"a",label:"Decay rate a  (e<sup>−at</sup>, any real number)", types:["tn","exp","dcos","dsin"], min:-5, max:5, step:0.1},
+    {p:"b",label:"Decay rate b  (e<sup>−b|t|</sup>, b &gt; 0)", types:["two"], min:0.1, max:5, step:0.1},
+    {p:"n",label:"Power n  (integer)",                       types:["tn"], min:0, max:6, step:1, int:true},
+    {p:"w",label:"Frequency ω<sub>0</sub> (rad/s)",          types:["cos","sin","dcos","dsin"], min:0.1, max:30, step:0.1}
+];
+
+const sig={type:"dcos", side:"right", A:1, a:0.5, b:1, n:2, w:3};
+const view={tmin:-2, tmax:10};
+const pzv={z:1,cx:0,cy:0};
+const noSide=()=>sig.type==="imp"||sig.type==="two";
+const sgn=()=>(sig.side==="left"&&!noSide())?-1:1;
+
+// ======================================
+// LEFT COLUMN: SIGNAL CARD
+// ======================================
+
+function setRange(){
+    if(sig.type==="two"){ view.tmin=-5; view.tmax=5; }
+    else if(sgn()===-1){ view.tmin=-10; view.tmax=2; }
+    else { view.tmin=-2; view.tmax=10; }
+    pzv.z=1; pzv.cx=0; pzv.cy=0;
+}
+
+function buildCard(){
+
+    const card=$("#time_area");
+
+    let h='<h3>Choose a signal</h3><div class="tiles">';
+
+    ORDER.forEach((id,i)=>{
+        const wide='';
+        h+='<div class="tile" data-type="'+id+'"'+wide+'>'+
+           '<svg viewBox="0 0 40 28"><path d="'+TYPES[id].path+
+           '" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>'+
+           '<span class="lab"></span></div>';
+    });
+
+    h+='</div>';
+    let h2='<div class="formula" id="formula"></div>';
+    h2+='<div class="sidebox" id="segwrap">Time support'+
+        '<div class="seg"><button data-side="right">Right-sided (t ≥ 0)</button>'+
+        '<button data-side="left">Left-sided (t &lt; 0)</button></div></div>';
+
+    PARAMS.forEach(q=>{
+        h2+='<label class="param" data-for="'+q.types.join(" ")+'">'+q.label+
+           '<input type="number" data-p="'+q.p+'" min="'+q.min+'" max="'+q.max+
+           '" step="'+q.step+'" value="'+sig[q.p]+'"></label>';
+    });
+
+    $("#card_sig").innerHTML=h;
+    $("#info_top").innerHTML=h2;
+
+    card.querySelectorAll(".tile").forEach(el=>{
+        el.addEventListener("click",()=>{
+            sig.type=el.dataset.type;
+            setRange();
+            refreshCard();
+            render();
+        });
+    });
+
+    card.querySelectorAll(".param input").forEach(inp=>{
+        inp.addEventListener("change",()=>{
+
+            const p=inp.dataset.p;
+            const q=PARAMS.find(r=>r.p===p);
+            let v=Number(inp.value);
+
+            if(!Number.isFinite(v)) v=sig[p];
+            if(q.int) v=Math.round(v);
+            v=Math.min(q.max,Math.max(q.min,v));
+
+            inp.value=v;
+            sig[p]=v;
+            render();
+        });
+    });
+
+    card.querySelectorAll(".seg button").forEach(el=>{
+        el.addEventListener("click",()=>{
+            sig.side=el.dataset.side;
+            setRange();
+            refreshCard();
+            render();
+        });
+    });
+
+    refreshCard();
+}
+
+function refreshCard(){
+
+    const card=$("#time_area");
+
+    const left=(sig.side==="left");
+    const U=left?"u(−t)":"u(t)";
+
+    card.querySelectorAll(".tile").forEach(el=>{
+        const id=el.dataset.type;
+        el.classList.toggle("active",id===sig.type);
+        el.classList.toggle("mir",left&&id!=="imp"&&id!=="two");
+        const useLeft=left&&id!=="imp"&&id!=="two";
+        el.querySelector(".lab").innerHTML=TYPES[id].label.replace(/§/g,useLeft?"u(−t)":"u(t)");
+    });
+
+    $("#segwrap").style.display=noSide()?"none":"block";
+    card.querySelectorAll(".seg button").forEach(el=>{
+        el.classList.toggle("on",el.dataset.side===sig.side);
+    });
+
+    card.querySelectorAll(".param").forEach(el=>{
+        el.classList.toggle("hide",!el.dataset.for.split(" ").includes(sig.type));
+    });
+}
+
+buildCard();
+
+// ======================================
+// THEMES
+// ======================================
+
+const themes={
+    light:{text:"#1f2a44",tick:"#44506e",axis:"#44506e",zero:"#9aa6bf",grid:"#e0e6f3",
+           x:"#2f6fed",pole:"#e5484d",zer:"#12a36a",
+           roc:"rgba(47,111,237,0.10)",rocLine:"#2f6fed",jw:"#8b5cf6",glow:5},
+    dark:{text:"#e6edf7",tick:"#b4c0d9",axis:"#b4c0d9",zero:"#6e7b96",grid:"#27324a",
+          x:"#58a6ff",pole:"#ff6b6b",zer:"#3ddc97",
+          roc:"rgba(88,166,255,0.14)",rocLine:"#58a6ff",jw:"#b794ff",glow:14}
+};
+
+let darkMode=!!(window.matchMedia &&
+    window.matchMedia("(prefers-color-scheme: dark)").matches);
+let C=themes.light;
+const themeBtn=$("#theme");
+
+function applyTheme(){
+    C=darkMode?themes.dark:themes.light;
+    root.classList.toggle("dark",darkMode);
+    themeBtn.textContent=darkMode?"☀ LIGHT MODE":"🌙 DARK MODE";
+}
+
+themeBtn.addEventListener("click",()=>{
+    darkMode=!darkMode;
+    applyTheme();
+    render();
+});
+
+applyTheme();
+
+// ======================================
+// MATHEMATICS: x(t), X(s), poles and zeros
+// ======================================
+
+function num(v){
+    const r=Math.round(v*1e4)/1e4;
+    return String(r).replace("-","−");
+}
+
+function fact(n){ let f=1; for(let i=2;i<=n;i++) f*=i; return f; }
+
+function xValue(t){
+
+    if(sig.type!=="two"){
+        if(sgn()===1&&t<0) return 0;
+        if(sgn()===-1&&t>0) return 0;
+    }
+
+    const A=sig.A, a=sig.a, w=sig.w;
+    let v;
+
+    switch(sig.type){
+        case "two":  v=A*Math.exp(-sig.b*Math.abs(t)); break;
+        case "step": v=A; break;
+        case "ramp": v=A*t; break;
+        case "tn":   v=A*Math.pow(t,sig.n)*Math.exp(-a*t); break;
+        case "exp":  v=A*Math.exp(-a*t); break;
+        case "cos":  v=A*Math.cos(w*t); break;
+        case "sin":  v=A*Math.sin(w*t); break;
+        case "dcos": v=A*Math.exp(-a*t)*Math.cos(w*t); break;
+        case "dsin": v=A*Math.exp(-a*t)*Math.sin(w*t); break;
+        default:     v=0;
+    }
+
+    // very large values are not drawn
+    return (Number.isFinite(v)&&Math.abs(v)<=1e6)?v:NaN;
+}
+
+// ---------- text helpers ----------
+
+const coefA=()=>sig.A===1?"":(sig.A===-1?"−":num(sig.A));
+
+function expT(){            // e^(-a t) as text (empty when a = 0)
+    return sig.a===0?"":"e<sup>"+num(-sig.a)+"t</sup>";
+}
+
+function sPlus(a){          // s + a
+    if(a===0) return "s";
+    return a>0?"s + "+num(a):"s − "+num(-a);
+}
+
+function frac(n,d){
+    return '<span class="frac"><span>'+n+'</span><span>'+d+'</span></span>';
+}
+
+// x(t) with the actual numbers
+function xText(){
+    const r=xText0();
+    return (sgn()===-1)?r.replace("u(t)","u(−t)"):r;
+}
+
+function xText0(){
+
+    const w=num(sig.w), A=coefA(), e=expT();
+
+    switch(sig.type){
+        case "two":  return "x(t) = "+A+"e<sup>−"+(sig.b===1?"":num(sig.b))+"|t|</sup>";
+        case "imp":  return "x(t) = "+A+"δ(t)";
+        case "step": return "x(t) = "+A+"u(t)";
+        case "ramp": return "x(t) = "+A+"t u(t)";
+        case "tn":   return "x(t) = "+A+(sig.n===0?"":(sig.n===1?"t":"t<sup>"+sig.n+"</sup>"))+e+" u(t)";
+        case "exp":  return "x(t) = "+A+e+" u(t)";
+        case "cos":  return "x(t) = "+A+"cos("+w+"t) u(t)";
+        case "sin":  return "x(t) = "+A+"sin("+w+"t) u(t)";
+        case "dcos": return "x(t) = "+A+e+"cos("+w+"t) u(t)";
+        default:     return "x(t) = "+A+e+"sin("+w+"t) u(t)";
+    }
+}
+
+// X(s) as an HTML formula
+function XsHTML(){
+
+    const A=sgn()*sig.A, a=sig.a, w=sig.w;
+    const sa=sPlus(a);
+    const w2=num(w*w);
+
+    // numerator with the amplitude in front of an s-expression
+    const withA=(expr,paren)=>{
+        if(A===1) return expr;
+        if(A===-1) return paren?"−("+expr+")":"−"+expr;
+        return num(A)+(paren?"("+expr+")":expr);
+    };
+
+    let body;
+
+    switch(sig.type){
+        case "two":  body=frac(num(-2*sig.b*sig.A),"s<sup>2</sup> − "+num(sig.b*sig.b)); break;
+        case "imp":  body=num(A); break;
+        case "step": body=frac(num(A),"s"); break;
+        case "ramp": body=frac(num(A),"s<sup>2</sup>"); break;
+        case "tn":   body=frac(num(A*fact(sig.n)),
+                               (a===0?"s":"("+sa+")")+(sig.n===0?"":"<sup>"+(sig.n+1)+"</sup>")); 
+                     if(sig.n===0) body=frac(num(A),sa);
+                     break;
+        case "exp":  body=frac(num(A),sa); break;
+        case "cos":  body=frac(withA("s",false),"s<sup>2</sup> + "+w2); break;
+        case "sin":  body=frac(num(A*w),"s<sup>2</sup> + "+w2); break;
+        case "dcos": body=frac(withA(sa,true),(a===0?"s":"("+sa+")")+"<sup>2</sup> + "+w2); break;
+        default:     body=frac(num(A*w),(a===0?"s":"("+sa+")")+"<sup>2</sup> + "+w2);
+    }
+
+    return "X(s) = "+body;
+}
+
+// poles / zeros as groups: {re, im (>=0), pair (±im), mult}
+function pzData(){
+
+    const a=sig.a, w=sig.w;
+    let zeros=[], poles=[];
+
+    switch(sig.type){
+        case "imp":  break;
+        case "two":  poles=[{re:-sig.b,im:0,pair:false,mult:1},{re:sig.b,im:0,pair:false,mult:1}]; break;
+        case "step": poles=[{re:0,im:0,pair:false,mult:1}]; break;
+        case "ramp": poles=[{re:0,im:0,pair:false,mult:2}]; break;
+        case "tn":   poles=[{re:-a,im:0,pair:false,mult:sig.n+1}]; break;
+        case "exp":  poles=[{re:-a,im:0,pair:false,mult:1}]; break;
+        case "cos":  zeros=[{re:0,im:0,pair:false,mult:1}];
+                     poles=[{re:0,im:w,pair:true,mult:1}]; break;
+        case "sin":  poles=[{re:0,im:w,pair:true,mult:1}]; break;
+        case "dcos": zeros=[{re:-a,im:0,pair:false,mult:1}];
+                     poles=[{re:-a,im:w,pair:true,mult:1}]; break;
+        default:     poles=[{re:-a,im:w,pair:true,mult:1}];
+    }
+
+    return {zeros,poles};
+}
+
+function multWord(m){
+    return m===1?"simple":(m===2?"double":(m===3?"triple":"order "+m));
+}
+
+function locText(g){
+    if(g.pair) return "s = "+(g.re===0?"":num(g.re)+" ")+"± j"+num(g.im);
+    return "s = "+num(g.re);
+}
+
+function listHTML(groups,kind){
+
+    if(groups.length===0) return '<div class="none">none</div>';
+
+    let h="<ul>";
+
+    groups.forEach(g=>{
+        let txt=locText(g);
+        if(g.mult>1) txt+="   ("+multWord(g.mult)+" "+kind+")";
+        h+="<li>"+txt+"</li>";
+    });
+
+    return h+"</ul>";
+}
+
+function countOf(groups){
+    return groups.reduce((s,g)=>s+g.mult*(g.pair?2:1),0);
+}
+
+// region of convergence: lo < Re{s} < hi
+function rocOf(poles){
+    if(poles.length===0) return {lo:-Infinity,hi:Infinity};
+    const res=poles.map(g=>g.re);
+    if(sig.type==="two") return {lo:Math.min(...res),hi:Math.max(...res)};
+    if(sgn()===-1)       return {lo:-Infinity,hi:Math.min(...res)};
+    return {lo:Math.max(...res),hi:Infinity};
+}
+
+function rocText(r){
+    if(r.lo===-Infinity&&r.hi===Infinity) return "entire s-plane";
+    if(r.hi===Infinity) return "Re{s} > "+num(r.lo);
+    if(r.lo===-Infinity) return "Re{s} < "+num(r.hi);
+    return num(r.lo)+" < Re{s} < "+num(r.hi);
+}
+
+// ======================================
+// CANVAS HELPERS
+// ======================================
+
+const cTime=$("#cTime"), cPZ=$("#cPZ");
+const dpr=()=>window.devicePixelRatio||1;
+
+function sizeCanvas(cv,w,h){
+    cv._w=w; cv._h=h;
+    cv.style.width=w+"px";
+    cv.style.height=h+"px";
+    cv.width=Math.round(w*dpr());
+    cv.height=Math.round(h*dpr());
+}
+
+function fit(){
+
+    const w1=Math.max(240,Math.floor(cTime.parentElement.clientWidth-28));
+    sizeCanvas(cTime,w1,Math.round(Math.min(260,Math.max(190,w1*0.6))));
+
+    const w2=Math.max(260,Math.floor(cPZ.parentElement.clientWidth-28));
+    sizeCanvas(cPZ,w2,Math.round(Math.min(520,Math.max(340,w2*0.62))));
+}
+
+function niceTicks(a,b,n){
+
+    const raw=(b-a)/n;
+    const mag=Math.pow(10,Math.floor(Math.log10(raw)));
+    const r=raw/mag;
+    const step=(r<=1?1:r<=2?2:r<=5?5:10)*mag;
+
+    const ticks=[];
+    for(let v=Math.ceil(a/step-1e-9)*step; v<=b+1e-9; v+=step){
+        ticks.push(Math.abs(v)<step*1e-9?0:v);
+    }
+
+    return {ticks,step};
+}
+
+function fmt(v,step){
+
+    if(v===0) return "0";
+
+    if(Math.abs(v)>=1e5 || Math.abs(v)<1e-3)
+        return v.toExponential(1).replace("e+","e");
+
+    const dec=Math.max(0,-Math.floor(Math.log10(step)+1e-9));
+    return v.toFixed(Math.min(dec,6));
+}
+
+function padRange(lo,hi){
+
+    lo=Math.min(0,lo);
+    hi=Math.max(0,hi);
+
+    let span=hi-lo;
+    if(span<1e-12){ lo=-1; hi=1; span=2; }
+
+    return [lo-0.12*span, hi+0.12*span];
+}
+
+function niceCeil(v){
+    const mag=Math.pow(10,Math.floor(Math.log10(v)));
+    const r=v/mag;
+    return (r<=1?1:r<=2?2:r<=2.5?2.5:r<=5?5:10)*mag;
+}
+
+// ======================================
+// TIME-DOMAIN PLOT
+// ======================================
+
+function drawTime(){
+
+    const cv=cTime, W=cv._w, H=cv._h;
+    const ctx=cv.getContext("2d");
+
+    ctx.setTransform(dpr(),0,0,dpr(),0,0);
+    ctx.clearRect(0,0,W,H);
+    ctx.lineJoin="round";
+
+    // samples
+    const N=1600;
+    const ts=new Float64Array(N+1), vs=new Float64Array(N+1);
+
+    for(let i=0;i<=N;i++){
+        ts[i]=view.tmin+(view.tmax-view.tmin)*i/N;
+        vs[i]=(sig.type==="imp")?0:xValue(ts[i]);
+    }
+
+    let lo=0, hi=0;
+
+    if(sig.type==="imp"){
+        lo=Math.min(0,sig.A); hi=Math.max(0,sig.A);
+    }
+    else{
+        for(let i=0;i<=N;i++){
+            const v=vs[i];
+            if(Number.isNaN(v)) continue;
+            if(v<lo) lo=v;
+            if(v>hi) hi=v;
+        }
+    }
+
+    const [ymin,ymax]=padRange(lo,hi);
+
+    const L=52, R=W-14, T=14, B=H-36;
+    const X=t=>L+(t-view.tmin)/(view.tmax-view.tmin)*(R-L);
+    const Y=v=>B-(v-ymin)/(ymax-ymin)*(B-T);
+
+    const xt=niceTicks(view.tmin,view.tmax,Math.max(3,Math.floor((R-L)/70)));
+    const yt=niceTicks(ymin,ymax,Math.max(3,Math.floor((B-T)/45)));
+
+    ctx.font="11px Arial";
+    ctx.lineWidth=1;
+
+    xt.ticks.forEach(v=>{
+        const x=X(v);
+        ctx.strokeStyle=C.grid;
+        ctx.beginPath(); ctx.moveTo(x,T); ctx.lineTo(x,B); ctx.stroke();
+        ctx.fillStyle=C.tick;
+        ctx.textAlign="center";
+        ctx.fillText(fmt(v,xt.step),x,B+15);
+    });
+
+    yt.ticks.forEach(v=>{
+        const y=Y(v);
+        ctx.strokeStyle=C.grid;
+        ctx.beginPath(); ctx.moveTo(L,y); ctx.lineTo(R,y); ctx.stroke();
+        ctx.fillStyle=C.tick;
+        ctx.textAlign="right";
+        ctx.fillText(fmt(v,yt.step),L-6,y+4);
+    });
+
+    ctx.strokeStyle=C.zero;
+    ctx.lineWidth=1.6;
+    ctx.beginPath();
+    if(ymin<=0&&ymax>=0){ ctx.moveTo(L,Y(0)); ctx.lineTo(R,Y(0)); }
+    if(view.tmin<=0&&view.tmax>=0){ ctx.moveTo(X(0),T); ctx.lineTo(X(0),B); }
+    ctx.stroke();
+
+    ctx.strokeStyle=C.axis;
+    ctx.lineWidth=1.4;
+    ctx.beginPath();
+    ctx.moveTo(L,T); ctx.lineTo(L,B); ctx.lineTo(R,B);
+    ctx.stroke();
+
+    ctx.fillStyle=C.text;
+    ctx.textAlign="center";
+    ctx.font="12px Arial";
+    ctx.fillText("t  (seconds)",(L+R)/2,H-6);
+
+    ctx.save();
+    ctx.beginPath(); ctx.rect(L,T,R-L,B-T); ctx.clip();
+    ctx.lineCap="round";
+
+    ctx.shadowColor=C.x;
+    ctx.shadowBlur=C.glow;
+    ctx.strokeStyle=C.x;
+    ctx.fillStyle=C.x;
+    ctx.lineWidth=3;
+
+    if(sig.type==="imp"){
+
+        if(view.tmin<=0&&view.tmax>=0){
+
+            const x0=X(0), y0=Y(0), y1=Y(sig.A);
+            const dir=y1<y0?1:-1;
+
+            ctx.lineWidth=3.6;
+            ctx.beginPath(); ctx.moveTo(x0,y0); ctx.lineTo(x0,y1+dir*8); ctx.stroke();
+
+            ctx.beginPath();
+            ctx.moveTo(x0,y1);
+            ctx.lineTo(x0-7,y1+dir*16);
+            ctx.lineTo(x0+7,y1+dir*16);
+            ctx.closePath();
+            ctx.fill();
+        }
+    }
+    else{
+
+        ctx.beginPath();
+        let pen=false;
+
+        for(let i=0;i<=N;i++){
+
+            const v=vs[i];
+            if(Number.isNaN(v)){ pen=false; continue; }
+
+            const x=X(ts[i]), y=Math.max(-1e5,Math.min(1e5,Y(v)));
+
+            if(!pen){ ctx.moveTo(x,y); pen=true; } else ctx.lineTo(x,y);
+        }
+
+        ctx.stroke();
+    }
+
+    ctx.restore();
+
+    if(sig.type==="imp"){
+        ctx.fillStyle=C.x;
+        ctx.font="bold 12px Arial";
+        ctx.textAlign="left";
+        if(view.tmin<=0&&view.tmax>=0)
+            ctx.fillText("("+num(sig.A)+")",X(0)+10,Math.max(T+14,Math.min(B-6,Y(sig.A)+4)));
+    }
+}
+
+// ======================================
+// POLE-ZERO PLOT
+// ======================================
+
+function drawPZ(pz,roc){
+
+    const cv=cPZ, W=cv._w, H=cv._h;
+    const ctx=cv.getContext("2d");
+
+    ctx.setTransform(dpr(),0,0,dpr(),0,0);
+    ctx.clearRect(0,0,W,H);
+    ctx.lineJoin="round";
+
+    // axis range (same scale on both axes)
+    let m=1;
+    pz.zeros.concat(pz.poles).forEach(g=>{
+        m=Math.max(m,Math.abs(g.re),Math.abs(g.im));
+    });
+
+    const Rg=niceCeil(m*1.45)*pzv.z;
+
+    // square plotting area, centred
+    const side=Math.min(W-120,H-70);
+    const L=(W-side)/2, R=L+side, T=18, B=T+side;
+
+    const X=v=>L+(v-pzv.cx+Rg)/(2*Rg)*side;
+    const Y=v=>B-(v-pzv.cy+Rg)/(2*Rg)*side;
+    cv._geo={L,R,T,B,Rg};
+
+    ctx.save();
+    ctx.beginPath(); ctx.rect(L,T,side,side); ctx.clip();
+
+    // ----- region of convergence (shaded)
+    const clampX=v=>Math.min(R,Math.max(L,X(v)));
+    const xl=(roc.lo===-Infinity)?L:clampX(roc.lo);
+    const xr=(roc.hi===Infinity)?R:clampX(roc.hi);
+
+    ctx.fillStyle=C.roc;
+    ctx.fillRect(xl,T,xr-xl,B-T);
+
+    // ----- grid
+    const tkx=niceTicks(pzv.cx-Rg,pzv.cx+Rg,6), tky=niceTicks(pzv.cy-Rg,pzv.cy+Rg,6);
+
+    ctx.lineWidth=1;
+    ctx.strokeStyle=C.grid;
+    tkx.ticks.forEach(v=>{ ctx.beginPath(); ctx.moveTo(X(v),T); ctx.lineTo(X(v),B); ctx.stroke(); });
+    tky.ticks.forEach(v=>{ ctx.beginPath(); ctx.moveTo(L,Y(v)); ctx.lineTo(R,Y(v)); ctx.stroke(); });
+
+    // frame
+    ctx.strokeStyle=C.zero;
+    ctx.lineWidth=1.2;
+    ctx.strokeRect(L,T,side,side);
+
+    // axes
+    ctx.strokeStyle=C.axis;
+    ctx.lineWidth=1.8;
+    ctx.beginPath();
+    ctx.moveTo(L,Y(0)); ctx.lineTo(R,Y(0));
+    ctx.stroke();
+
+    // the jω-axis is highlighted
+    ctx.strokeStyle=C.jw;
+    ctx.lineWidth=2.2;
+    ctx.beginPath();
+    ctx.moveTo(X(0),T); ctx.lineTo(X(0),B);
+    ctx.stroke();
+
+    ctx.restore();   // end of clipped drawing
+    ctx.strokeStyle=C.zero; ctx.lineWidth=1.2; ctx.strokeRect(L,T,side,side);
+
+    // tick labels (kept inside the plot)
+    ctx.font="11px Arial";
+    ctx.fillStyle=C.tick;
+    const ly=Math.min(B-4,Math.max(T+14,Y(0)+15));
+    const lx=Math.min(R,Math.max(L+34,X(0)));
+    ctx.textAlign="center";
+    tkx.ticks.forEach(v=>{ if(Math.abs(v)<1e-12) return; const x=X(v); if(x<L+10||x>R-10) return; ctx.fillText(fmt(v,tkx.step),x,ly); });
+    ctx.textAlign="right";
+    tky.ticks.forEach(v=>{ if(Math.abs(v)<1e-12) return; const y=Y(v); if(y<T+8||y>B-8) return; ctx.fillText(fmt(v,tky.step)+"j",lx-6,y+4); });
+
+    ctx.fillStyle=C.text;
+    ctx.font="bold 14px Arial";
+    ctx.textAlign="left";
+    var sl=(W-R>80)?"σ  (Re{s})":"σ";
+    ctx.fillText(sl,R+8,Math.min(B,Math.max(T+4,Y(0)+4)));
+
+    ctx.textAlign="center";
+    ctx.fillStyle=C.jw;
+    ctx.fillText("jω  (Im{s})",(L+R)/2,T-4);
+
+    // ----- ROC boundary and label
+    ctx.save();
+    ctx.strokeStyle=C.rocLine;
+    ctx.lineWidth=1.8;
+    ctx.setLineDash([7,5]);
+    [roc.lo,roc.hi].forEach(v=>{
+        if(!Number.isFinite(v)) return;
+        const x=X(v);
+        if(x<L||x>R) return;
+        ctx.beginPath(); ctx.moveTo(x,T); ctx.lineTo(x,B); ctx.stroke();
+    });
+    ctx.restore();
+
+    ctx.font="bold 13px Arial";
+    const lab="ROC: "+rocText(roc);
+    const tw=ctx.measureText(lab).width;
+    let rlx, al;
+    if(roc.hi===Infinity){ al="right"; rlx=R-8; }
+    else if(roc.lo===-Infinity){ al="left"; rlx=L+8; }
+    else { al="center"; rlx=(L+R)/2; }
+    const bx=al==="right"?rlx-tw:(al==="left"?rlx:rlx-tw/2);
+    ctx.save();
+    ctx.globalAlpha=0.88;
+    ctx.fillStyle=darkMode?"#111724":"#ffffff";
+    ctx.fillRect(bx-5,B-26,tw+10,20);
+    ctx.restore();
+    ctx.fillStyle=C.rocLine;
+    ctx.textAlign=al;
+    ctx.fillText(lab,rlx,B-11);
+
+    // ----- zeros (circles) and poles (crosses)
+    ctx.save();
+    ctx.beginPath(); ctx.rect(L,T,side,side); ctx.clip();
+    function positions(g){
+        return g.pair ? [[g.re,g.im],[g.re,-g.im]] : [[g.re,g.im]];
+    }
+
+    function badge(x,y,m){
+        if(m<=1) return;
+        ctx.font="bold 12px Arial";
+        ctx.textAlign="left";
+        ctx.fillText("("+m+")",x+10,y-10);
+    }
+
+    pz.zeros.forEach(g=>{
+        positions(g).forEach(([re,im])=>{
+            const x=X(re), y=Y(im);
+            ctx.save();
+            ctx.shadowColor=C.zer; ctx.shadowBlur=C.glow;
+            ctx.strokeStyle=C.zer; ctx.fillStyle=C.zer;
+            ctx.lineWidth=2.8;
+            ctx.beginPath(); ctx.arc(x,y,7.5,0,2*Math.PI); ctx.stroke();
+            ctx.restore();
+            ctx.fillStyle=C.zer;
+            badge(x,y,g.mult);
+        });
+    });
+
+    pz.poles.forEach(g=>{
+        positions(g).forEach(([re,im])=>{
+            const x=X(re), y=Y(im), d=7;
+            ctx.save();
+            ctx.shadowColor=C.pole; ctx.shadowBlur=C.glow;
+            ctx.strokeStyle=C.pole; ctx.fillStyle=C.pole;
+            ctx.lineWidth=3.2; ctx.lineCap="round";
+            ctx.beginPath();
+            ctx.moveTo(x-d,y-d); ctx.lineTo(x+d,y+d);
+            ctx.moveTo(x+d,y-d); ctx.lineTo(x-d,y+d);
+            ctx.stroke();
+            ctx.restore();
+            ctx.fillStyle=C.pole;
+            badge(x,y,g.mult);
+        });
+    });
+
+    ctx.restore();
+
+    if(pz.zeros.length===0&&pz.poles.length===0){
+        ctx.fillStyle=C.tick;
+        ctx.font="bold 14px Arial";
+        ctx.textAlign="center";
+        ctx.fillText("X(s) = constant: no poles and no zeros",(L+R)/2,(T+B)/2-30);
+    }
+}
+
+// ======================================
+// RENDER
+// ======================================
+
+function render(){
+
+    const pz=pzData();
+    const roc=rocOf(pz.poles);
+
+    $("#formula").innerHTML=xText();
+    $("#xs").innerHTML=XsHTML();
+
+    $("#pill_roc").textContent="ROC: "+rocText(roc);
+
+    const inside=(roc.lo<0&&0<roc.hi), onEdge=(roc.lo===0||roc.hi===0);
+    $("#pill_jw").textContent=inside
+        ? "jω-axis is inside the ROC"
+        : (onEdge ? "jω-axis is on the ROC boundary" : "jω-axis is outside the ROC");
+
+    $("#rocnote").textContent=
+        sig.type==="imp" ? "δ(t) has a finite duration, so the ROC is the entire s-plane."
+      : sig.type==="two" ? "Two-sided signal: the ROC is a vertical strip between two poles."
+      : sgn()===-1       ? "Left-sided signal: the ROC lies to the left of the left-most pole."
+      :                    "Right-sided signal: the ROC lies to the right of the right-most pole.";
+
+    $("#zlist").innerHTML=listHTML(pz.zeros,"zero");
+    $("#plist").innerHTML=listHTML(pz.poles,"pole");
+
+    $("#counts").textContent="Number of zeros: "+countOf(pz.zeros)+"   |   Number of poles: "+countOf(pz.poles)+
+        "   (repeated roots counted with their multiplicity)";
+
+    drawTime();
+    drawPZ(pz,roc);
+}
+
+// ======================================
+// RESPONSIVE RESIZING
+// ======================================
+
+function resize(){ fit(); render(); }
+
+if(typeof ResizeObserver!=="undefined"){
+    new ResizeObserver(resize).observe($(".layout"));
+}
+window.addEventListener("resize",resize);
+
+// ======================================
+// ZOOM (mouse wheel), PAN (drag), RESET (double-click)
+// ======================================
+
+function zf(e){ return Math.exp(Math.max(-300,Math.min(300,e.deltaY))*0.0018); }
+function pos(e,cv){ const r=cv.getBoundingClientRect(); return [e.clientX-r.left,e.clientY-r.top]; }
+
+// time plot: the amplitude axis refits to what is visible
+cTime.addEventListener("wheel",e=>{
+    e.preventDefault();
+    const [px]=pos(e,cTime), L=52, R=cTime._w-14;
+    const f=zf(e);
+    const t0=view.tmin+(Math.min(R,Math.max(L,px))-L)/(R-L)*(view.tmax-view.tmin);
+    let a=t0+(view.tmin-t0)*f, b=t0+(view.tmax-t0)*f;
+    if(b-a<0.02||b-a>5000) return;
+    view.tmin=a; view.tmax=b;
+    render();
+},{passive:false});
+
+let drag=null;
+cTime.addEventListener("pointerdown",e=>{
+    drag={cv:cTime,x:e.clientX,tmin:view.tmin,tmax:view.tmax};
+    cTime.setPointerCapture(e.pointerId);
+});
+cTime.addEventListener("dblclick",()=>{ setRange(); render(); });
+
+// pole-zero plot: zoom about the pointer
+cPZ.addEventListener("wheel",e=>{
+    e.preventDefault();
+    const g=cPZ._geo; if(!g) return;
+    const [px,py]=pos(e,cPZ);
+    const f=zf(e);
+    const z0=pzv.z;
+    let z=Math.min(40,Math.max(0.02,z0*f));
+    const k=z/z0;
+    // complex point under the pointer stays fixed
+    const re=pzv.cx+((px-g.L)/(g.R-g.L)*2-1)*g.Rg;
+    const im=pzv.cy+(1-(py-g.T)/(g.B-g.T)*2)*g.Rg;
+    pzv.cx=re-(re-pzv.cx)*k;
+    pzv.cy=im-(im-pzv.cy)*k;
+    pzv.z=z;
+    render();
+},{passive:false});
+
+cPZ.addEventListener("pointerdown",e=>{
+    const g=cPZ._geo; if(!g) return;
+    drag={cv:cPZ,x:e.clientX,y:e.clientY,cx:pzv.cx,cy:pzv.cy,g};
+    cPZ.setPointerCapture(e.pointerId);
+});
+cPZ.addEventListener("dblclick",()=>{ pzv.z=1; pzv.cx=0; pzv.cy=0; render(); });
+
+window.addEventListener("pointermove",e=>{
+    if(!drag) return;
+    if(drag.cv===cTime){
+        const dt=-(e.clientX-drag.x)/(cTime._w-66)*(drag.tmax-drag.tmin);
+        view.tmin=drag.tmin+dt; view.tmax=drag.tmax+dt;
+    } else {
+        const g=drag.g, u=2*g.Rg/(g.R-g.L);
+        pzv.cx=drag.cx-(e.clientX-drag.x)*u;
+        pzv.cy=drag.cy+(e.clientY-drag.y)*u;
+    }
+    render();
+});
+window.addEventListener("pointerup",()=>{ drag=null; });
+
+cTime.style.cursor="grab"; cPZ.style.cursor="grab";
+cTime.style.touchAction="none"; cPZ.style.touchAction="none";
+
+// initial display
+fit();
+render();
+
+})();
+</script>
+
+</div>
+
+<script>
+// tell the parent page how tall this app is, so the iframe fits it exactly
+(function(){
+  var el=document.getElementById("app");
+  function send(){
+    var h=Math.ceil(el.getBoundingClientRect().height)+16;
+    if(window.parent!==window) window.parent.postMessage({appHeight:h,app:location.pathname},"*");
+  }
+  if(typeof ResizeObserver!=="undefined") new ResizeObserver(send).observe(el);
+  window.addEventListener("load",send);
+  window.addEventListener("resize",send);
+  send();
+})();
+</script>
+</body>
+</html>
